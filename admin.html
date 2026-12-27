@@ -878,37 +878,7 @@
           method: "POST",
           body: JSON.stringify({
             urlkingApiKey: els.urlkingApiKeyInput.value.trim(),
-            shortenerUrl: els.shortenerUrlInput.value.trim(),
-            minWaitSeconds: Number(els.minWaitInput.value) || 8,
-            siteTitle: els.siteTitleInput.value.trim(),
-            supportUrl: els.supportUrlInput.value.trim(),
-            blockBypassReferrer: els.blockBypassCheck.checked,
-          }),
-        });
-        showToast("Settings saved!");
-        loadDashboard(true);
-      } catch (err) {
-        showToast(err.message);
-      } finally {
-        els.saveSettingsBtn.disabled = false;
-      }
-    });
-
-    els.clearLogsBtn.addEventListener("click", async () => {
-      if (!confirm("Clear claim history logs?")) return;
-      try {
-        await apiFetch("/api/admin/logs/clear", { method: "POST" });
-        showToast("Logs cleared.");
-        loadDashboard(true);
-      } catch (err) {
-        showToast(err.message);
-      }
-    });
-
-    els.copyCallbackBtn.addEventListener("click", async () => {
-      await navigator.clipboard.writeText(els.callbackUrlText.textContent);
-      showToast("Callback URL copied!");
-    });
+    
 
     els.rotateCallbackBtn.addEventListener("click", async () => {
       if (!confirm("Generate a new secret Callback URL? Update your shortener destination after rotating.")) return;
@@ -916,16 +886,4 @@
         const data = await apiFetch("/api/admin/rotate-callback", { method: "POST" });
         updateCallbackDisplay(data.callbackCode);
         showToast("Callback URL rotated!");
-      } catch (err) {
-        showToast(err.message);
-      }
-    });
-
-    if (getToken()) {
-      showDashboard();
-    } else {
-      showLogin();
-    }
-  </script>
-</body>
-</html>
+      } catch
